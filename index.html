@@ -182,6 +182,44 @@ select:focus{
 
 
 /* =========================================================
+   COMPACT HALF-HOUR DURATION SELECTORS
+   ========================================================= */
+.duration-picker{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  margin:12px 0 4px;
+}
+.duration-picker label{
+  margin:0;
+  font-size:15px;
+  color:#334155;
+}
+.duration-picker select{
+  width:100%;
+  min-height:48px;
+  border:1px solid #bfdbfe;
+  border-radius:12px;
+  background:#f8fbff;
+  color:#1e3a5f;
+  font-size:16px;
+  font-weight:600;
+  padding:11px 42px 11px 13px;
+  cursor:pointer;
+}
+.duration-picker select:focus{
+  border-color:#1976d2;
+  box-shadow:0 0 0 3px rgba(25,118,210,.12);
+}
+.duration-hint{
+  color:#64748b;
+  font-size:12px;
+  line-height:1.4;
+  margin:0;
+}
+
+
+/* =========================================================
    GRID
    ========================================================= */
 
@@ -2542,58 +2580,43 @@ dualPurpose()
 
 
 /* =========================================================
-   GREEN TIME MEASUREMENT 1
-   SES ENROLMENT
+   GREEN TIME MEASUREMENTS 1, 2 AND 3
+   SUPERHUMANE EVOLUTIONARY SCHEME (SES) ENROLMENT + CONDITIONAL FOLLOW-UP
    ========================================================= */
 {
-  title: "Green Time Measurement 1 / ग्रीन टाइम मापन 1",
+  title: "Green Time Measurements 1, 2 and 3 / ग्रीन टाइम मापन 1, 2 और 3",
   html:
     greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p>Is your child enrolled in the Superhumane Evolutionary Scheme (SES)? / क्या आपका बच्चा सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में नामांकित है?</p>` +
+    `<p><strong>1. Is your child enrolled in the Superhumane Evolutionary Scheme (SES)?</strong><br>क्या आपका बच्चा सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में नामांकित है?</p>` +
     A([
       {name:"ses_enrolled", value:"Yes", label:"Yes / हाँ", required:true},
       {name:"ses_enrolled", value:"No", label:"No / नहीं", required:true}
-    ])
-},
+    ]) +
+    `<div id="sesFollowUp" style="display:none;">
+      <hr style="border:0;border-top:1px solid #d7e7f7;margin:24px 0;">
+      <p><strong>2. When did your child enroll in the Superhumane Evolutionary Scheme (SES)?</strong><br>आपका बच्चा सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में कब नामांकित हुआ?</p>
+      <label>Date of enrolment / नामांकन की तारीख</label>
+      <input type="date" name="ses_enrollment_date">
 
-/* =========================================================
-   GREEN TIME MEASUREMENT 2
-   SES ENROLMENT DATE
-   ========================================================= */
-{
-  title: "Green Time Measurement 2 / ग्रीन टाइम मापन 2",
-  html:
-    greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p>When did your child enroll in the Superhumane Evolutionary Scheme (SES)? [Mention date] / आपका बच्चा सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में कब नामांकित हुआ? [तारीख लिखें]</p>
-     <label>Date of enrolment / नामांकन की तारीख</label>
-     <input type="date" name="ses_enrollment_date">`
-},
-
-/* =========================================================
-   GREEN TIME MEASUREMENT 3
-   SES DAILY FREQUENCY
-   ========================================================= */
-{
-  title: "Green Time Measurement 3 / ग्रीन टाइम मापन 3",
-  html:
-    greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p>How often does your child participate in SES during the day? / आपका बच्चा दिन में कितनी बार SES में भाग लेता है?</p>` +
-    A([
-      {name:"ses_daily_frequency", value:"One time in a day", label:"One time in a day / दिन में एक बार", required:true},
-      {name:"ses_daily_frequency", value:"Two times in a day", label:"Two times in a day / दिन में दो बार", required:true},
-      {name:"ses_daily_frequency", value:"All Shifts", label:"All Shifts / सभी पालियाँ", required:true}
-    ])
+      <hr style="border:0;border-top:1px solid #d7e7f7;margin:24px 0;">
+      <p><strong>3. How often does your child participate in the Superhumane Evolutionary Scheme (SES) during the day?</strong><br>आपका बच्चा दिन में कितनी बार सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में भाग लेता है?</p>` +
+      A([
+        {name:"ses_daily_frequency", value:"One time in a day", label:"One time in a day / दिन में एक बार"},
+        {name:"ses_daily_frequency", value:"Two times in a day", label:"Two times in a day / दिन में दो बार"},
+        {name:"ses_daily_frequency", value:"All Shifts", label:"All Shifts / सभी पालियाँ"}
+      ]) +
+    `</div>`
 },
 
 /* =========================================================
    GREEN TIME MEASUREMENT 4
-   SES WEEKLY FREQUENCY
+   SUPERHUMANE EVOLUTIONARY SCHEME (SES) WEEKLY FREQUENCY
    ========================================================= */
 {
   title: "Green Time Measurement 4 / ग्रीन टाइम मापन 4",
   html:
     greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p>How often does your child participate in SES during the week? / आपका बच्चा सप्ताह में कितनी बार SES में भाग लेता है?</p>` +
+    `<p>How often does your child participate in the Superhumane Evolutionary Scheme (SES) during the week? / आपका बच्चा सप्ताह में कितनी बार सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में भाग लेता है?</p>` +
     A([
       {name:"ses_weekly_frequency", value:"Never", label:"Never / कभी नहीं", required:true},
       {name:"ses_weekly_frequency", value:"Rarely [1-2 times in a week]", label:"Rarely [1–2 times in a week] / कभी-कभार [सप्ताह में 1–2 बार]", required:true},
@@ -2613,34 +2636,16 @@ dualPurpose()
     greenImage("non screen.png", "Non-screen recreational activities") +
     `<p>How much time does your child spend each day doing fun activities without using a screen, such as playing outside, playing in a park or field, doing yoga, meditation, exercise, or spending time in nature? / आपका बच्चा रोज़ बिना स्क्रीन का उपयोग किए मनोरंजन के लिए कितने समय तक गतिविधियाँ करता है? जैसे बाहर खेलना, पार्क या मैदान में खेलना, योग करना, ध्यान लगाना, व्यायाम करना या प्रकृति के बीच समय बिताना?</p>
      <div class="grid">
-       <div class="box"><h3>On school days / स्कूल के दिनों में</h3>
-         ${A([
-           ["0 hours","0 घंटे"],
-           ["0.5 hours","30 मिनट"],
-           ["1 hour","1 घंटा"],
-           ["1.5 hours","1 घंटा 30 मिनट"],
-           ["2 hours","2 घंटे"],
-           ["2.5 hours","2 घंटे 30 मिनट"],
-           ["3 hours","3 घंटे"],
-           ["3.5 hours","3 घंटे 30 मिनट"],
-           ["4 hours","4 घंटे"],
-           ["More than 4 hours","4 घंटे से अधिक"]
-         ].map(([en,hi])=>({name:"green_time_school_day",value:en,label:en+" / "+hi,required:true})))}
-       </div>
-       <div class="box"><h3>On holidays / छुट्टी के दिनों में</h3>
-         ${A([
-           ["0 hours","0 घंटे"],
-           ["0.5 hours","30 मिनट"],
-           ["1 hour","1 घंटा"],
-           ["1.5 hours","1 घंटा 30 मिनट"],
-           ["2 hours","2 घंटे"],
-           ["2.5 hours","2 घंटे 30 मिनट"],
-           ["3 hours","3 घंटे"],
-           ["3.5 hours","3 घंटे 30 मिनट"],
-           ["4 hours","4 घंटे"],
-           ["More than 4 hours","4 घंटे से अधिक"]
-         ].map(([en,hi])=>({name:"green_time_holiday",value:en,label:en+" / "+hi,required:true})))}
-       </div>
+       <div class="grid">
+        <div class="box">
+          <h3>On school days / स्कूल के दिनों में</h3>
+          ${opts("green_time_school_day")}
+        </div>
+        <div class="box">
+          <h3>On holidays / छुट्टी के दिनों में</h3>
+          ${opts("green_time_holiday")}
+        </div>
+      </div>
      </div>`
 },
 
@@ -2653,20 +2658,25 @@ dualPurpose()
   html:
     greenImage("non screen.png", "Physical activity") +
     `<p>How much physical activity does your child do after school or in the evening? For example, walking, dancing, exercising, cycling, or playing outdoor games. / आपका बच्चा स्कूल के बाद या शाम को कितनी शारीरिक गतिविधियाँ करता है? जैसे पैदल चलना, नाचना, व्यायाम करना, साइकिल चलाना या बाहर खेलना?</p>` +
-    A([
-      {name:"physical_activity",value:"0 hours",label:"0 hours / 0 घंटे",required:true},
-      {name:"physical_activity",value:"Less than 30 minutes",label:"Less than 30 minutes / 30 मिनट से कम",required:true},
-      {name:"physical_activity",value:"30 minutes",label:"30 minutes / 30 मिनट",required:true},
-      {name:"physical_activity",value:"1 hour",label:"1 hour / 1 घंटा",required:true},
-      {name:"physical_activity",value:"1.5 hours",label:"1.5 hours / 1 घंटा 30 मिनट",required:true},
-      {name:"physical_activity",value:"2 hours",label:"2 hours / 2 घंटे",required:true},
-      {name:"physical_activity",value:"2.5 hours",label:"2.5 hours / 2 घंटे 30 मिनट",required:true},
-      {name:"physical_activity",value:"3 hours",label:"3 hours / 3 घंटे",required:true},
-      {name:"physical_activity",value:"3.5 hours",label:"3.5 hours / 3 घंटे 30 मिनट",required:true},
-      {name:"physical_activity",value:"4 hours",label:"4 hours / 4 घंटे",required:true},
-      {name:"physical_activity",value:"More than 4 hours",label:"More than 4 hours / 4 घंटे से अधिक",required:true},
-      {name:"physical_activity",value:"Do not know / Do not want to answer",label:"Do not know / Do not want to answer / पता नहीं / उत्तर नहीं देना चाहते",required:true}
-    ])
+    `<div class="duration-picker">
+      <label for="physical_activity">Select duration / समय चुनें</label>
+      <select id="physical_activity" name="physical_activity" required>
+        <option value="">Choose time / समय चुनें</option>
+        <option value="0 hours">0 hours / 0 घंटे</option>
+        <option value="Less than 30 minutes">Less than 30 minutes / 30 मिनट से कम</option>
+        <option value="30 minutes">30 minutes / 30 मिनट</option>
+        <option value="1 hour">1 hour / 1 घंटा</option>
+        <option value="1.5 hours">1.5 hours / 1 घंटा 30 मिनट</option>
+        <option value="2 hours">2 hours / 2 घंटे</option>
+        <option value="2.5 hours">2.5 hours / 2 घंटे 30 मिनट</option>
+        <option value="3 hours">3 hours / 3 घंटे</option>
+        <option value="3.5 hours">3.5 hours / 3 घंटे 30 मिनट</option>
+        <option value="4 hours">4 hours / 4 घंटे</option>
+        <option value="More than 4 hours">More than 4 hours / 4 घंटे से अधिक</option>
+        <option value="Do not know / Do not want to answer">Do not know / Do not want to answer / पता नहीं / उत्तर नहीं देना चाहते</option>
+        </select>
+      <p class="duration-hint">Choose the closest time. / सबसे नज़दीकी समय चुनें।</p>
+    </div>`
 },
 
 /* =========================================================
@@ -2677,7 +2687,7 @@ dualPurpose()
   title: "Green Time Measurement 7 / ग्रीन टाइम मापन 7",
   html:
     greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p>What activities does your child take part in at Superhumane Evolutionary Scheme (SES)? (You can select more than one option.)/ आपका बच्चा Superhumane Evolutionary Scheme (SES) के अंतर्गत कौन-कौन सी गतिविधियों में भाग लेता है? [आप एक से अधिक विकल्प चुन सकते हैं]</p>` +
+    `<p>What activities does your child take part in at the Superhumane Evolutionary Scheme (SES)? (You can select more than one option.)/ आपका बच्चा Superhumane Evolutionary Scheme (SES) के अंतर्गत कौन-कौन सी गतिविधियों में भाग लेता है? [आप एक से अधिक विकल्प चुन सकते हैं]</p>` +
     A([
       {type:"checkbox",name:"ses_activities",value:"Children Recreational Activities like chess carom etc.",label:"Children Recreational Activities like chess, carom, etc. / बच्चों की मनोरंजक गतिविधियाँ, जैसे शतरंज, कैरम आदि।"},
       {type:"checkbox",name:"ses_activities",value:"Agricultural cum precision farming",label:"Agricultural cum precision farming / कृषि एवं प्रिसीजन फार्मिंग"},
@@ -2717,7 +2727,7 @@ dualPurpose()
 {
   title: "Green Time Measurement 9 / ग्रीन टाइम मापन 9",
   html:
-    greenImage("Transport.png", "Modes of school transportation") +
+    greenImage("school travel.png", "Modes of school transportation") +
     `<p>How does your child usually travel to and from school? / आपका बच्चा आमतौर पर स्कूल कैसे जाता और स्कूल से वापस कैसे आता है?</p>` +
     A([
       {name:"school_transport",value:"I walk all the way to school",label:"I walk all the way to school / मेरा बच्चा पूरे रास्ते पैदल स्कूल जाता/जाती है",required:true},
@@ -2739,7 +2749,7 @@ dualPurpose()
 {
   title: "Green Time Measurement 10 / ग्रीन टाइम मापन 10",
   html:
-    greenImage("sportsRoom.png", "School sports room and physical education activities") +
+    greenImage("games class.png", "School sports room and physical education activities") +
     `<p>How many times does your child attend physical education (PE)/games class at school each week? / आपका बच्चा स्कूल में हर सप्ताह शारीरिक शिक्षा (PE)/खेल की कक्षा में कितनी बार भाग लेता है?</p>` +
     A([
       {name:"pe_frequency",value:"Once",label:"Once / एक बार",required:true},
@@ -2758,7 +2768,7 @@ dualPurpose()
 {
   title: "Green Time Measurement 11 / ग्रीन टाइम मापन 11",
   html:
-    greenImage("outsideGames.png", "Organized sports and recreational activities outside school") +
+    greenImage("outside sports.png", "Organized sports and recreational activities outside school") +
     `<p>Does your child take part in any sports, games, or other activities outside school (such as cricket coaching, dance classes, swimming, or music classes)? / क्या आपका बच्चा स्कूल के अलावा किसी खेल या अन्य गतिविधि में भाग लेता है? जैसे क्रिकेट की कोचिंग, डांस क्लास, तैराकी या संगीत की कक्षाएँ?</p>` +
     A([
       {name:"organized_sports_outside_school",value:"No",label:"No / नहीं",required:true},
@@ -2943,15 +2953,18 @@ const durations = [
   ["More than 4 hours", "4 घंटे से अधिक"]
 ];
 
-return durations.map(([en,hi])=>({
-  name:name,
-  value:en,
-  label:en+" / "+hi,
-  required:true
-}));
+return `
+  <div class="duration-picker">
+    <label for="${name}">Select duration / समय चुनें</label>
+    <select id="${name}" name="${name}" required>
+      <option value="">Choose time / समय चुनें</option>
+      ${durations.map(([en,hi]) => `<option value="${en}">${en} / ${hi}</option>`).join("")}
+    </select>
+    <p class="duration-hint">Options are available in 30-minute steps / विकल्प 30 मिनट के अंतराल पर दिए गए हैं।</p>
+  </div>
+`;
 
 }
-
 
 /* =========================================================
    DUAL HOURS
@@ -2979,7 +2992,7 @@ On school days / स्कूल के दिनों में
 
 </h3>
 
-${A(opts(n1))}
+${opts(n1)}
 
 </div>
 
@@ -2992,7 +3005,7 @@ On holidays / छुट्टी के दिनों में
 
 </h3>
 
-${A(opts(n2))}
+${opts(n2)}
 
 </div>
 
@@ -3798,6 +3811,33 @@ function setupScreenBreakLogic(){
 }
    
 /* =========================================================
+   SES FOLLOW-UP SHOW / HIDE LOGIC
+   ========================================================= */
+function setupSESLogic(){
+  const followUp = document.getElementById("sesFollowUp");
+  if(!followUp) return;
+
+  const radios = document.querySelectorAll('input[name="ses_enrolled"]');
+
+  function updateSESFollowUp(){
+    const selected = document.querySelector('input[name="ses_enrolled"]:checked');
+    const show = selected && selected.value === "Yes";
+    followUp.style.display = show ? "block" : "none";
+
+    if(!show){
+      const dateInput = followUp.querySelector('input[name="ses_enrollment_date"]');
+      if(dateInput) dateInput.value = "";
+      followUp.querySelectorAll('input[name="ses_daily_frequency"]').forEach(el => {
+        el.checked = false;
+      });
+    }
+  }
+
+  radios.forEach(radio => radio.addEventListener("change", updateSESFollowUp));
+  updateSESFollowUp();
+}
+
+/* =========================================================
    RENDER
    ========================================================= */
 
@@ -3910,6 +3950,7 @@ el.value=data[k];
 
 });
 setupScreenBreakLogic();
+setupSESLogic();
 
 document.getElementById("back")
 .style.visibility=
@@ -4009,6 +4050,12 @@ radios.map(x=>x.name)
 
 
 for(const name of radioNames){
+
+    // SES daily frequency is required only when the parent answers Yes.
+    if(name === "ses_daily_frequency"){
+        const sesAnswer = document.querySelector('input[name="ses_enrolled"]:checked');
+        if(sesAnswer && sesAnswer.value === "No") continue;
+    }
 
     // If the participant selected "No" for screen breaks,
     // do not require an answer for screen_sessions.
