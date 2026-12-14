@@ -12,7 +12,7 @@ content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<title>Measures of Active Screen Time - Parents Form</title>
+<title>Student Questionnaire - Screen Time and Green Time</title>
 
 
 <style>
@@ -182,6 +182,7 @@ select:focus{
 }
 
 
+
 /* =========================================================
    COMPACT HALF-HOUR DURATION SELECTORS
    ========================================================= */
@@ -219,7 +220,6 @@ select:focus{
   margin:0;
 }
 
-
 /* =========================================================
    GRID
    ========================================================= */
@@ -228,16 +228,6 @@ select:focus{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:20px;
-}
-
-/* Green Time Measurement 5: keep school-day and holiday panels symmetrical */
-.green-time-comparison{
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  align-items:stretch;
-}
-.green-time-comparison > .box{
-  min-width:0;
-  height:100%;
 }
 
 
@@ -685,7 +675,7 @@ Next / आगे
    ========================================================= */
 
 const SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbywOCHDQMwSCxJh7mlG8iXBv2KuEikW_M7PRydUm0W3ucQ1sSE3CycJGbutk5viv7bQ8Q/exec";
+"https://script.google.com/macros/s/AKfycbwQHmVxnIGydhW0xMGqO4bo3j_NLKZL-A7LbYTZSlpVGW9_UqAOV8JKKXo1V48Ps__uMg/exec";
 
 
 /* =========================================================
@@ -985,7 +975,7 @@ const questions = [
 {
 
 title:
-"1. Demographic Information / जनसांख्यिकीय जानकारी",
+"1. Student Information / विद्यार्थी की जानकारी",
 
 html:`
 
@@ -996,21 +986,17 @@ line-height:1.6;
 margin-bottom:24px;
 ">
 
-These variables are collected to understand differences
-in the participants' development, social background,
-and environmental conditions.
+Please tell us a little about yourself. If you do not know an answer about your family, choose “I do not know” where available.
 
 <br><br>
 
-इन जानकारियों को प्रतिभागियों के विकास, सामाजिक पृष्ठभूमि
-और पर्यावरणीय परिस्थितियों में अंतर को समझने के लिए
-एकत्र किया जा रहा है।
+कृपया अपने बारे में कुछ जानकारी दें। यदि आपको अपने परिवार से जुड़ी किसी जानकारी का पता नहीं है, तो जहाँ विकल्प दिया गया है वहाँ “मुझे नहीं पता” चुनें।
 
 </p>
 
 
 <label>
-Name of child / बच्चे का नाम
+Your name / आपका नाम
 </label>
 
 <input
@@ -1020,19 +1006,19 @@ required>
 
 
 <label>
-Age of child / बच्चे की आयु
+Your age / आपकी आयु
 </label>
 
 <input
 name="age"
 type="number"
-min="1"
-max="25"
+min="10"
+max="18"
 required>
 
 
 <label>
-Child's class / बच्चे की कक्षा
+Your class / आपकी कक्षा
 </label>
 
 ${A([
@@ -1061,34 +1047,7 @@ required:true
 ])}
 
 
-<label>
-Your relationship to the child / बच्चे से आपका संबंध
-</label>
 
-${A([
-
-{
-name:"relationship",
-value:"Mother",
-label:"Mother / माता",
-required:true
-},
-
-{
-name:"relationship",
-value:"Father",
-label:"Father / पिता",
-required:true
-},
-
-{
-name:"relationship",
-value:"Guardian",
-label:"Guardian / अभिभावक",
-required:true
-}
-
-])}
 
 `
 
@@ -1101,16 +1060,16 @@ required:true
 
 
 {
-  title: "2. Mobile Number / मोबाइल नंबर",
+  title: "2. Parent/Guardian Mobile Number / माता-पिता/अभिभावक का मोबाइल नंबर",
   html:
     greenImage(IMG.mobile, "Mobile phone / मोबाइल फोन") +
     `
       <p>
-        Please enter your 10-digit mobile number.
+        Please enter your parent’s or guardian’s 10-digit mobile number.
         <br>
-        कृपया अपना 10 अंकों का मोबाइल नंबर दर्ज करें।
+        कृपया अपने माता-पिता या अभिभावक का 10 अंकों का मोबाइल नंबर दर्ज करें।
       </p>
-      <label for="mobile_number">Mobile number / मोबाइल नंबर</label>
+      <label for="mobile_number">Parent/Guardian mobile number / माता-पिता/अभिभावक का मोबाइल नंबर</label>
       <input
         id="mobile_number"
         name="mobile_number"
@@ -1168,89 +1127,70 @@ image:IMG.rural
 
 /* =========================================================
    3. HIGHEST EDUCATION
+   MOTHER / FATHER / GUARDIAN
    ========================================================= */
-
 {
+  title: "3. Highest Education / अधिकतम शिक्षा",
+  html: `
+    ${largeImage(IMG.education, "Highest education")}
+    <p>Please select the highest level of education completed by each person. You may fill in one, two, or all three blocks. At least one block must be completed.</p>
+    <p>कृपया प्रत्येक व्यक्ति द्वारा पूरी की गई अधिकतम शिक्षा चुनें। आप एक, दो या तीनों खंड भर सकते हैं। कम-से-कम एक खंड भरना अनिवार्य है।</p>
 
-title:
-"3. What is the highest class or level of education you have completed? / आपने सबसे अधिक कितनी पढ़ाई पूरी की है?",
+    <div class="box">
+      <h3>Mother / माता</h3>
+      <label for="education_mother">Highest education completed / अधिकतम पूरी की गई शिक्षा</label>
+      <select id="education_mother" name="education_mother">
+        <option value="">Select / चुनें</option>
+        <option value="No formal education">No formal education / कोई औपचारिक शिक्षा नहीं</option>
+        <option value="Primary">Primary / प्राथमिक</option>
+        <option value="Middle School">Middle School / माध्यमिक (कक्षा 6–8)</option>
+        <option value="High School">High School / हाई स्कूल</option>
+        <option value="Intermediate">Intermediate / इंटरमीडिएट</option>
+        <option value="Graduate">Graduate / स्नातक</option>
+        <option value="Post Graduate">Post Graduate / स्नातकोत्तर</option>
+        <option value="Doctorate">Doctorate / डॉक्टरेट</option>
+        <option value="Other">Other / अन्य</option>
+        <option value="Do not know">I do not know / मुझे नहीं पता</option>
+      </select>
+    </div>
 
-html:
+    <div class="box">
+      <h3>Father / पिता</h3>
+      <label for="education_father">Highest education completed / अधिकतम पूरी की गई शिक्षा</label>
+      <select id="education_father" name="education_father">
+        <option value="">Select / चुनें</option>
+        <option value="No formal education">No formal education / कोई औपचारिक शिक्षा नहीं</option>
+        <option value="Primary">Primary / प्राथमिक</option>
+        <option value="Middle School">Middle School / माध्यमिक (कक्षा 6–8)</option>
+        <option value="High School">High School / हाई स्कूल</option>
+        <option value="Intermediate">Intermediate / इंटरमीडिएट</option>
+        <option value="Graduate">Graduate / स्नातक</option>
+        <option value="Post Graduate">Post Graduate / स्नातकोत्तर</option>
+        <option value="Doctorate">Doctorate / डॉक्टरेट</option>
+        <option value="Other">Other / अन्य</option>
+        <option value="Do not know">I do not know / मुझे नहीं पता</option>
+      </select>
+    </div>
 
-largeImage(
-IMG.education,
-"Highest education"
-)
-
-+
-
-A([
-
-{
-name:"education",
-value:"High School",
-label:"High School / हाई स्कूल",
-required:true
+    <div class="box">
+      <h3>Guardian (if applicable) / अभिभावक (यदि लागू हो)</h3>
+      <label for="education_guardian">Highest education completed / अधिकतम पूरी की गई शिक्षा</label>
+      <select id="education_guardian" name="education_guardian">
+        <option value="">Select / चुनें</option>
+        <option value="No formal education">No formal education / कोई औपचारिक शिक्षा नहीं</option>
+        <option value="Primary">Primary / प्राथमिक</option>
+        <option value="Middle School">Middle School / माध्यमिक (कक्षा 6–8)</option>
+        <option value="High School">High School / हाई स्कूल</option>
+        <option value="Intermediate">Intermediate / इंटरमीडिएट</option>
+        <option value="Graduate">Graduate / स्नातक</option>
+        <option value="Post Graduate">Post Graduate / स्नातकोत्तर</option>
+        <option value="Doctorate">Doctorate / डॉक्टरेट</option>
+        <option value="Other">Other / अन्य</option>
+        <option value="Do not know">I do not know / मुझे नहीं पता</option>
+      </select>
+    </div>
+  `
 },
-
-{
-name:"education",
-value:"Intermediate",
-label:"Intermediate / इंटरमीडिएट",
-required:true
-},
-
-{
-name:"education",
-value:"Graduate",
-label:"Graduate / स्नातक",
-required:true
-},
-
-{
-name:"education",
-value:"Post Graduate",
-label:"Post Graduate / स्नातकोत्तर",
-required:true
-},
-
-{
-name:"education",
-value:"Doctorate",
-label:"Doctorate / डॉक्टरेट",
-required:true
-},
-
-{
-name:"education",
-value:"Other",
-label:"Other / अन्य",
-required:true
-}
-
-])
-
-+
-
-`
-
-<div class="other-box">
-
-<label>
-If Other, please specify / यदि अन्य, तो कृपया लिखें
-</label>
-
-<input
-name="education_other"
-type="text"
-placeholder="Please specify / कृपया लिखें">
-
-</div>
-
-`
-
-},
-
 
 /* =========================================================
    4. FAMILY STRUCTURE
@@ -1299,7 +1239,7 @@ image:IMG.singleParent
    ========================================================= */
 
 {
-  title: "5. Number of children / बच्चों की संख्या",
+  title: "5. How many brothers and sisters do you have (except you)? / आपके अलावा आपके कितने भाई-बहन हैं?",
 
   html:
     image(IMG.children, "Number of children") +
@@ -1344,7 +1284,7 @@ image:IMG.singleParent
 {
 
 title:
-"6. What do you do for living? / आप क्या काम करते हैं?",
+"6. What is the main occupation of your parent(s) or guardian? / आपके माता-पिता या अभिभावक का मुख्य व्यवसाय क्या है?",
 
 html:
 
@@ -1366,7 +1306,7 @@ type="text"
 required
 
 placeholder=
-"Please enter occupation / कृपया व्यवसाय लिखें">
+"If you know, enter the occupation / यदि पता हो, तो व्यवसाय लिखें">
 
 `
 
@@ -1380,7 +1320,7 @@ placeholder=
 {
 
 title:
-"7. Annual family income / परिवार की वार्षिक आय",
+"7. Approximate annual family income / परिवार की अनुमानित वार्षिक आय",
 
   html:
     image(IMG.income, "Annual family income") +
@@ -1441,6 +1381,13 @@ name:"annual_income",
 value:"Prefer not to say",
 label:"Prefer not to say / बताना नहीं चाहते",
 required:true
+},
+
+{
+name:"annual_income",
+value:"Do not know",
+label:"I do not know / मुझे नहीं पता",
+required:true
 }
 
 ])
@@ -1470,11 +1417,11 @@ IMG.parentsMonitor,
 
 <p>
 
-Do you monitor what content your child accesses?
+Do you monitor what content you accesses?
 
 <br>
 
-क्या आप अपने बच्चे द्वारा देखी या उपयोग की जाने वाली
+क्या आप अपने आपके द्वारा देखी या उपयोग की जाने वाली
 सामग्री पर नज़र रखते हैं?
 
 </p>
@@ -1526,9 +1473,9 @@ IMG.health,
 <div class="health-screening-questions">
 
 <p>
-<strong>1. Does your child take any medicines regularly?</strong>
+<strong>1. Do you take any medicines regularly?</strong>
 <br>
-क्या आपका बच्चा नियमित रूप से कोई दवा लेता है?
+क्या आप नियमित रूप से कोई दवा लेते हैं?
 </p>
 `
 
@@ -1560,9 +1507,9 @@ required:true
 `
 <hr style="border:0;border-top:1px solid #d7e7f7;margin:22px 0;">
 <p>
-<strong>2. Does your child visit a doctor or hospital regularly for any health-related reason?</strong>
+<strong>2. Do you visit a doctor or hospital regularly for any health-related reason?</strong>
 <br>
-क्या आपका बच्चा किसी स्वास्थ्य संबंधी कारण से नियमित रूप से डॉक्टर या अस्पताल जाता है?
+क्या आप किसी स्वास्थ्य संबंधी कारण से नियमित रूप से डॉक्टर या अस्पताल जाते हैं?
 </p>
 `
 
@@ -1594,9 +1541,9 @@ required:true
 `
 <hr style="border:0;border-top:1px solid #d7e7f7;margin:22px 0;">
 <p>
-<strong>3. Does your child experience any difficulty while sitting for a long time, concentrating on a task, or responding to instructions?</strong>
+<strong>3. Do you experience any difficulty while sitting for a long time, concentrating on a task, or responding to instructions?</strong>
 <br>
-क्या आपके बच्चे को लंबे समय तक बैठने, किसी कार्य पर ध्यान केंद्रित करने या निर्देशों का पालन करने में कोई कठिनाई होती है?
+क्या आपको लंबे समय तक बैठने, किसी कार्य पर ध्यान केंद्रित करने या निर्देशों का पालन करने में कोई कठिनाई होती है?
 </p>
 `
 
@@ -1628,9 +1575,9 @@ required:true
 `
 <hr style="border:0;border-top:1px solid #d7e7f7;margin:22px 0;">
 <p>
-<strong>4. Does your child need any special assistance or arrangements during school activities?</strong>
+<strong>4. Do you need any special assistance or arrangements during school activities?</strong>
 <br>
-क्या आपके बच्चे को स्कूल की गतिविधियों के दौरान किसी विशेष सहायता या व्यवस्था की आवश्यकता होती है?
+क्या आपको स्कूल की गतिविधियों के दौरान किसी विशेष सहायता या व्यवस्था की आवश्यकता होती है?
 </p>
 `
 
@@ -1662,9 +1609,9 @@ required:true
 `
 <hr style="border:0;border-top:1px solid #d7e7f7;margin:22px 0;">
 <p>
-<strong>5. Has your child ever been advised to avoid any physical or mental activity for health-related reasons?</strong>
+<strong>5. Has you ever been advised to avoid any physical or mental activity for health-related reasons?</strong>
 <br>
-क्या आपके बच्चे को स्वास्थ्य संबंधी कारणों से कभी किसी शारीरिक या मानसिक गतिविधि से बचने की सलाह दी गई है?
+क्या आपको स्वास्थ्य संबंधी कारणों से कभी किसी शारीरिक या मानसिक गतिविधि से बचने की सलाह दी गई है?
 </p>
 `
 
@@ -1696,9 +1643,9 @@ required:true
 `
 <hr style="border:0;border-top:1px solid #d7e7f7;margin:22px 0;">
 <p>
-<strong>6. Is there anything about your child's health or daily routine that you think the researcher should know before the study activities?</strong>
+<strong>6. Is there anything about your health or daily routine that you would like to tell the researcher before taking part?</strong>
 <br>
-क्या आपके बच्चे के स्वास्थ्य या दैनिक दिनचर्या से जुड़ी कोई ऐसी बात है जिसके बारे में आप सोचते हैं कि अध्ययन की गतिविधियों से पहले शोधकर्ता को जानना चाहिए?
+क्या आपके के स्वास्थ्य या दैनिक दिनचर्या से जुड़ी कोई ऐसी बात है जिसके बारे में आप सोचते हैं कि अध्ययन की गतिविधियों से पहले शोधकर्ता को जानना चाहिए?
 </p>
 `
 
@@ -1741,13 +1688,13 @@ html:`
 
 <p>
 
-To the best of your knowledge, does your child currently
+Have you ever been diagnosed with any of the following conditions?
 have any of the following conditions that may affect
 participation in this study?
 
 <br><br>
 
-आपकी जानकारी के अनुसार, क्या आपके बच्चे में निम्नलिखित
+आपकी जानकारी के अनुसार, क्या आपके में निम्नलिखित
 में से कोई स्थिति है?
 
 </p>
@@ -1826,7 +1773,7 @@ IMG.deviceType,
 
 <p>
 
-Which digital devices are available in your home?
+Which digital devices are available for you to use at home?
 
 <br>
 
@@ -1936,7 +1883,7 @@ title:
 
 <p>
 
-How many digital devices are there in your family in total
+How many digital devices are there in your home in total
 (e.g., smartphones, tablets/iPads, computers, laptops, etc.)?
 
 <br><br>
@@ -2008,11 +1955,11 @@ title:
 
 <p>
 
-Does your child own a personal mobile phone?
+Do you own a personal mobile phone?
 
 <br>
 
-क्या आपके बच्चे के पास अपना व्यक्तिगत मोबाइल फ़ोन है?
+क्या आपके पास अपना व्यक्तिगत मोबाइल फ़ोन है?
 
 </p>
 
@@ -2057,7 +2004,7 @@ title:
 
 <p>
 
-Which device does your child use most of the time?
+Which digital device do you use most often?
 
 <br>
 
@@ -2065,7 +2012,7 @@ Which device does your child use most of the time?
 
 <br>
 
-आपका बच्चा ज़्यादातर कौन सा डिवाइस इस्तेमाल करता है?
+आप ज़्यादातर कौन सा डिवाइस इस्तेमाल करता है?
 
 <br>
 
@@ -2179,11 +2126,11 @@ IMG.deviceTime,
 
 <p>
 
-When does your child usually like to use digital devices?
+When do you usually like to use digital devices?
 
 <br><br>
 
-आपका बच्चा आमतौर पर दिन के किस समय डिजिटल उपकरणों का उपयोग करना पसंद करता है?
+आप आमतौर पर दिन के किस समय डिजिटल उपकरणों का उपयोग करते हैं?
 
 </p>
 
@@ -2254,7 +2201,7 @@ IMG.total,
 
 dualHours(
 
-"How much time does your child spend using digital screens in total, including playing games, other fun activities, and studying?/ आपका बच्चा गेम खेलने, मनोरंजन और पढ़ाई सहित डिजिटल स्क्रीन का उपयोग कुल कितने समय तक करता है?",
+"How much time do you spend using digital screens in total, including playing games, other fun activities, and studying?/ आप गेम खेलने, मनोरंजन और पढ़ाई सहित डिजिटल स्क्रीन का कुल कितने समय तक उपयोग करते हैं?",
 
 "total_screen_school_day",
 
@@ -2289,13 +2236,13 @@ IMG.breaks,
 <p>
 
 <strong>
-1. Does your child take breaks while using digital screens?
+1. Do you take breaks while using digital screens?
 </strong>
 
 <br>
 
-क्या आपका बच्चा डिजिटल स्क्रीन का उपयोग करते समय
-बीच-बीच में ब्रेक लेता है?
+क्या आप डिजिटल स्क्रीन का उपयोग करते समय
+बीच-बीच में ब्रेक लेते हैं?
 
 </p>
 
@@ -2349,13 +2296,13 @@ margin:28px 0;
 <strong>
 
 2. If yes, how many separate periods or sessions does
-your child usually use digital screens during the day?
+you usually use digital screens during the day?
 
 </strong>
 
 <br>
 
-यदि हाँ, तो आपका बच्चा आमतौर पर दिन में कितनी अलग-अलग
+यदि हाँ, तो आप आमतौर पर दिन में कितनी अलग-अलग
 अवधि या सत्रों में डिजिटल स्क्रीन का उपयोग करता है?
 
 </p>
@@ -2523,7 +2470,7 @@ IMG.purpose,
 
 dualHours(
 
-"How much total time does your child spend using digital screens for recreational purposes? / आपका बच्चा मनोरंजन के लिए डिजिटल स्क्रीन का उपयोग करने में कुल कितना समय बिताता है?",
+"How much total time do you spend using digital screens for recreational purposes? / आप मनोरंजन के लिए डिजिटल स्क्रीन का उपयोग करने में कुल कितना समय बिताते हैं?",
 
 "recreational_screen_school_day",
 
@@ -2554,7 +2501,7 @@ IMG.activeRecreational,
 
 dualHours(
 
-"How much time does your child spend actively using digital screens for fun and entertainment, such as playing games, making reels/videos, uploading posts, writing comments, chatting, or interacting with others on social media? / आपका बच्चा मनोरंजन के लिए डिजिटल स्क्रीन का सक्रिय रूप से उपयोग करने में कितना समय बिताता है? जैसे गेम खेलना, रील या वीडियो बनाना, पोस्ट अपलोड करना, कमेंट करना, चैट करना या सोशल मीडिया पर दूसरों के साथ जुड़ना।",
+"How much time do you spend actively using digital screens for fun and entertainment, such as playing games, making reels/videos, uploading posts, writing comments, chatting, or interacting with others on social media? / आप मनोरंजन के लिए डिजिटल स्क्रीन का सक्रिय रूप से उपयोग करने में कितना समय बिताते हैं? जैसे गेम खेलना, रील या वीडियो बनाना, पोस्ट अपलोड करना, कमेंट करना, चैट करना या सोशल मीडिया पर दूसरों के साथ जुड़ना।",
 
 "active_recreational_school_day",
 
@@ -2586,7 +2533,7 @@ IMG.educationalTime,
 
 dualHours(
 
-"How much total time does your child spend using digital screens for educational purposes? / आपका बच्चा शैक्षिक उद्देश्यों के लिए डिजिटल स्क्रीन का उपयोग करने में कुल कितना समय बिताता है?",
+"How much total time do you spend using digital screens for educational purposes? / आप शैक्षिक उद्देश्यों के लिए डिजिटल स्क्रीन का उपयोग करने में कुल कितना समय बिताता है?",
 
 "educational_screen_school_day",
 
@@ -2623,50 +2570,65 @@ dualPurpose()
 
 
 /* =========================================================
-   GREEN TIME MEASUREMENTS 1, 2 AND 3
-   SUPERHUMANE EVOLUTIONARY SCHEME (SES) ENROLMENT + CONDITIONAL FOLLOW-UP
+   GREEN TIME MEASUREMENTS 1, 2, 3, 4 AND 7
+   SES ENROLMENT + GENERAL ACTIVITY FREQUENCY AND ACTIVITIES
+   All questions are presented together on one page; general questions apply to all participants.
    ========================================================= */
 {
-  title: "Green Time Measurements 1, 2 and 3 / ग्रीन टाइम मापन 1, 2 और 3",
+  title: "Green Time: SES Participation and Activities / ग्रीन टाइम: SES में भागीदारी और गतिविधियाँ",
   html:
-    greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p><strong>1. Is your child enrolled in the Superhumane Evolutionary Scheme (SES)?</strong><br>क्या आपका बच्चा सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में नामांकित है?</p>` +
+    greenImage("non screen.png", "Non-screen recreational and physical activities") +
+
+    `<p><strong>1. Are you enrolled in the Superhumane Evolutionary Scheme (SES)?</strong><br>
+    क्या आप सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में नामांकित हैं?</p>` +
     A([
       {name:"ses_enrolled", value:"Yes", label:"Yes / हाँ", required:true},
       {name:"ses_enrolled", value:"No", label:"No / नहीं", required:true}
     ]) +
-    `<div id="sesFollowUp" style="display:none;">
-      <hr style="border:0;border-top:1px solid #d7e7f7;margin:24px 0;">
-      <p><strong>2. When did your child enroll in the Superhumane Evolutionary Scheme (SES)?</strong><br>आपका बच्चा सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में कब नामांकित हुआ?</p>
-      <label>Date of enrolment / नामांकन की तारीख</label>
+
+    `<div id="sesParticipationQuestions" style="display:none;">
+      <label>Date of enrolment in SES (if applicable) / SES में नामांकन की तारीख (यदि लागू हो)</label>
       <input type="date" name="ses_enrollment_date">
 
       <hr style="border:0;border-top:1px solid #d7e7f7;margin:24px 0;">
-      <p><strong>3. How often does your child participate in the Superhumane Evolutionary Scheme (SES) during the day?</strong><br>आपका बच्चा दिन में कितनी बार सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में भाग लेता है?</p>` +
-      A([
-        {name:"ses_daily_frequency", value:"One time in a day", label:"One time in a day / दिन में एक बार"},
-        {name:"ses_daily_frequency", value:"Two times in a day", label:"Two times in a day / दिन में दो बार"},
-        {name:"ses_daily_frequency", value:"All Shifts", label:"All Shifts / सभी पालियाँ"}
-      ]) +
-    `</div>`
-},
 
-/* =========================================================
-   GREEN TIME MEASUREMENT 4
-   SUPERHUMANE EVOLUTIONARY SCHEME (SES) WEEKLY FREQUENCY
-   ========================================================= */
-{
-  title: "Green Time Measurement 4 / ग्रीन टाइम मापन 4",
-  html:
-    greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p>How often does your child participate in the Superhumane Evolutionary Scheme (SES) during the week? / आपका बच्चा सप्ताह में कितनी बार सुपरह्यूमन इवोल्यूशनरी स्कीम (SES) में भाग लेता है?</p>` +
+      <p><strong>2. How many times a day do you usually take part in these activities, either through SES or outside SES? (Answer this whether or not you are enrolled in SES.)</strong><br>
+      आप आमतौर पर दिन में कितनी बार इन गतिविधियों में भाग लेते हैं, चाहे SES के माध्यम से या उसके बाहर?</p>` +
+    A([
+      {name:"ses_daily_frequency", value:"One time in a day", label:"One time in a day / दिन में एक बार"},
+      {name:"ses_daily_frequency", value:"Two times in a day", label:"Two times in a day / दिन में दो बार"},
+      {name:"ses_daily_frequency", value:"Three or more times in a day", label:"Three or more times in a day / दिन में तीन या अधिक बार"},
+      {name:"ses_daily_frequency", value:"Not every day", label:"Not every day / प्रतिदिन नहीं"}
+    ]) +
+
+    `<hr style="border:0;border-top:1px solid #d7e7f7;margin:24px 0;">
+
+    <p><strong>3. How often do you take part in these activities during the week, either through SES or outside SES? (Answer this whether or not you are enrolled in SES.)</strong><br>
+    आप सप्ताह में कितनी बार इन गतिविधियों में भाग लेते हैं, चाहे SES के माध्यम से या उसके बाहर?</p>` +
     A([
       {name:"ses_weekly_frequency", value:"Never", label:"Never / कभी नहीं", required:true},
       {name:"ses_weekly_frequency", value:"Rarely [1-2 times in a week]", label:"Rarely [1–2 times in a week] / कभी-कभार [सप्ताह में 1–2 बार]", required:true},
       {name:"ses_weekly_frequency", value:"Sometimes [3-4 times in a week]", label:"Sometimes [3–4 times in a week] / कभी-कभी [सप्ताह में 3–4 बार]", required:true},
       {name:"ses_weekly_frequency", value:"Often [5-6 times in a week]", label:"Often [5–6 times in a week] / अक्सर [सप्ताह में 5–6 बार]", required:true},
       {name:"ses_weekly_frequency", value:"Daily", label:"Daily / प्रतिदिन", required:true}
-    ])
+    ]) +
+
+    `<hr style="border:0;border-top:1px solid #d7e7f7;margin:24px 0;">
+
+    <p><strong>4. Which of the following activities do you take part in, either through SES or in your daily life? You may select more than one option. (This question is for everyone.)</strong><br>
+    आप SES के माध्यम से या अपनी रोज़मर्रा की ज़िंदगी में निम्नलिखित में से किन गतिविधियों में भाग लेते हैं? आप एक से अधिक विकल्प चुन सकते हैं।</p>` +
+    A([
+      {type:"checkbox",name:"ses_activities",value:"Recreational indoor games (chess, carrom, etc.)",label:"Recreational indoor games (chess, carrom, etc.) / मनोरंजक इनडोर खेल (शतरंज, कैरम आदि)"},
+      {type:"checkbox",name:"ses_activities",value:"Gardening, farming or other nature-based activities",label:"Gardening, farming or other nature-based activities / बागवानी, खेती या प्रकृति से जुड़ी अन्य गतिविधियाँ"},
+      {type:"checkbox",name:"ses_activities",value:"Dance",label:"Dance / नृत्य"},
+      {type:"checkbox",name:"ses_activities",value:"Gymnastics or exercise",label:"Gymnastics or exercise / जिम्नास्टिक या व्यायाम"},
+      {type:"checkbox",name:"ses_activities",value:"Outdoor games or sports",label:"Outdoor games or sports / बाहर खेले जाने वाले खेल"},
+      {type:"checkbox",name:"ses_activities",value:"Yoga or meditation",label:"Yoga or meditation / योग या ध्यान"},
+      {type:"checkbox",name:"ses_activities",value:"Other",label:"Other / अन्य"}
+    ]) +
+    `<label>Please specify if other / यदि अन्य, तो कृपया बताएं</label>
+     <input type="text" name="ses_activities_other" placeholder="Please specify / कृपया बताएं">
+    </div>`
 },
 
 /* =========================================================
@@ -2677,16 +2639,16 @@ dualPurpose()
   title: "Green Time Measurement 5 / ग्रीन टाइम मापन 5",
   html:
     greenImage("non screen.png", "Non-screen recreational activities") +
-    `<p>How much time does your child spend each day doing fun activities without using a screen, such as playing outside, playing in a park or field, doing yoga, meditation, exercise, or spending time in nature? / आपका बच्चा रोज़ बिना स्क्रीन का उपयोग किए मनोरंजन के लिए कितने समय तक गतिविधियाँ करता है? जैसे बाहर खेलना, पार्क या मैदान में खेलना, योग करना, ध्यान लगाना, व्यायाम करना या प्रकृति के बीच समय बिताना?</p>
-     <div class="grid green-time-comparison">
+    `<p>How much time do you spend each day doing fun activities without using a screen, such as playing outside, playing in a park or field, doing yoga, meditation, exercise, or spending time in nature? / आप रोज़ बिना स्क्रीन का उपयोग किए मनोरंजन के लिए कितने समय तक गतिविधियाँ करता है? जैसे बाहर खेलना, पार्क या मैदान में खेलना, योग करना, ध्यान लगाना, व्यायाम करना या प्रकृति के बीच समय बिताना?</p>
+     <div class="grid">
        <div class="box">
-         <h3>On school days / स्कूल के दिनों में</h3>
-         ${opts("green_time_school_day")}
-       </div>
+          <h3>On school days / स्कूल के दिनों में</h3>
+          ${opts("green_time_school_day")}
+        </div>
        <div class="box">
-         <h3>On holidays / छुट्टी के दिनों में</h3>
-         ${opts("green_time_holiday")}
-       </div>
+          <h3>On holidays / छुट्टी के दिनों में</h3>
+          ${opts("green_time_holiday")}
+        </div>
      </div>`
 },
 
@@ -2698,7 +2660,7 @@ dualPurpose()
   title: "Green Time Measurement 6 / ग्रीन टाइम मापन 6",
   html:
     greenImage("non screen.png", "Physical activity") +
-    `<p>How much physical activity does your child do after school or in the evening? For example, walking, dancing, exercising, cycling, or playing outdoor games. / आपका बच्चा स्कूल के बाद या शाम को कितनी शारीरिक गतिविधियाँ करता है? जैसे पैदल चलना, नाचना, व्यायाम करना, साइकिल चलाना या बाहर खेलना?</p>` +
+    `<p>How much physical activity do you do after school or in the evening? For example, walking, dancing, exercising, cycling, or playing outdoor games. / आप स्कूल के बाद या शाम को कितनी शारीरिक गतिविधियाँ करता है? जैसे पैदल चलना, नाचना, व्यायाम करना, साइकिल चलाना या बाहर खेलना?</p>` +
     `<div class="duration-picker">
       <label for="physical_activity">Select duration / समय चुनें</label>
       <select id="physical_activity" name="physical_activity" required>
@@ -2715,29 +2677,9 @@ dualPurpose()
         <option value="4 hours">4 hours / 4 घंटे</option>
         <option value="More than 4 hours">More than 4 hours / 4 घंटे से अधिक</option>
         <option value="Do not know / Do not want to answer">Do not know / Do not want to answer / पता नहीं / उत्तर नहीं देना चाहते</option>
-        </select>
+      </select>
       <p class="duration-hint">Choose the closest time. / सबसे नज़दीकी समय चुनें।</p>
     </div>`
-},
-
-/* =========================================================
-   GREEN TIME MEASUREMENT 7
-   SES ACTIVITIES
-   ========================================================= */
-{
-  title: "Green Time Measurement 7 / ग्रीन टाइम मापन 7",
-  html:
-    greenImage("SES.png", "Superhumane Evolutionary Scheme") +
-    `<p>What activities does your child take part in at the Superhumane Evolutionary Scheme (SES)? (You can select more than one option.)/ आपका बच्चा Superhumane Evolutionary Scheme (SES) के अंतर्गत कौन-कौन सी गतिविधियों में भाग लेता है? [आप एक से अधिक विकल्प चुन सकते हैं]</p>` +
-    A([
-      {type:"checkbox",name:"ses_activities",value:"Children Recreational Activities like chess carom etc.",label:"Children Recreational Activities like chess, carom, etc. / बच्चों की मनोरंजक गतिविधियाँ, जैसे शतरंज, कैरम आदि।"},
-      {type:"checkbox",name:"ses_activities",value:"Agricultural cum precision farming",label:"Agricultural cum precision farming / कृषि एवं प्रिसीजन फार्मिंग"},
-      {type:"checkbox",name:"ses_activities",value:"Dance",label:"Dance / नृत्य"},
-      {type:"checkbox",name:"ses_activities",value:"Gymnastics",label:"Gymnastics / जिम्नास्टिक"},
-      {type:"checkbox",name:"ses_activities",value:"Other",label:"Other / अन्य"}
-    ]) +
-    `<label>Please specify if other / यदि अन्य, तो कृपया बताएं</label>
-     <input type="text" name="ses_activities_other" placeholder="Please specify / कृपया बताएं">`
 },
 
 /* =========================================================
@@ -2748,7 +2690,7 @@ dualPurpose()
   title: "Green Time Measurement 8 / ग्रीन टाइम मापन 8",
   html:
     greenImage("non screen.png", "Non-screen recreational activities") +
-    `<p>What does your child most often do in natural settings for recreational purposes? [You may select multiple options] / आपका बच्चा प्राकृतिक वातावरण में मनोरंजन के लिए सबसे अधिक क्या करता है? [आप एक से अधिक विकल्प चुन सकते हैं]</p>` +
+    `<p>What do you most often do in natural settings for recreational purposes? [You may select multiple options] / आप प्राकृतिक वातावरण में मनोरंजन के लिए सबसे अधिक क्या करता है? [आप एक से अधिक विकल्प चुन सकते हैं]</p>` +
     A([
       {type:"checkbox",name:"natural_recreational_activity",value:"Sports",label:"Sports / खेल"},
       {type:"checkbox",name:"natural_recreational_activity",value:"Running",label:"Running / दौड़ना"},
@@ -2769,7 +2711,7 @@ dualPurpose()
   title: "Green Time Measurement 9 / ग्रीन टाइम मापन 9",
   html:
     greenImage("school travel.png", "Modes of school transportation") +
-    `<p>How does your child usually travel to and from school? / आपका बच्चा आमतौर पर स्कूल कैसे जाता और स्कूल से वापस कैसे आता है?</p>` +
+    `<p>How do you usually travel to and from school? / आप आमतौर पर स्कूल कैसे जाता और स्कूल से वापस कैसे आता है?</p>` +
     A([
       {name:"school_transport",value:"I walk all the way to school",label:"I walk all the way to school / मेरा बच्चा पूरे रास्ते पैदल स्कूल जाता/जाती है",required:true},
       {name:"school_transport",value:"I walk at least 5 minutes to the bus, auto or rickshaw",label:"I walk at least 5 minutes to the bus, auto or rickshaw / मेरा बच्चा बस, ऑटो या रिक्शा तक कम से कम 5 मिनट पैदल जाता/जाती है",required:true},
@@ -2791,7 +2733,7 @@ dualPurpose()
   title: "Green Time Measurement 10 / ग्रीन टाइम मापन 10",
   html:
     greenImage("games class.png", "School sports room and physical education activities") +
-    `<p>How many times does your child attend physical education (PE)/games class at school each week? / आपका बच्चा स्कूल में हर सप्ताह शारीरिक शिक्षा (PE)/खेल की कक्षा में कितनी बार भाग लेता है?</p>` +
+    `<p>How many times do you attend physical education (PE)/games class at school each week? / आप स्कूल में हर सप्ताह शारीरिक शिक्षा (PE)/खेल की कक्षा में कितनी बार भाग लेता है?</p>` +
     A([
       {name:"pe_frequency",value:"Once",label:"Once / एक बार",required:true},
       {name:"pe_frequency",value:"2 times/week",label:"2 times/week / सप्ताह में 2 बार",required:true},
@@ -2810,7 +2752,7 @@ dualPurpose()
   title: "Green Time Measurement 11 / ग्रीन टाइम मापन 11",
   html:
     greenImage("outside sports.png", "Organized sports and recreational activities outside school") +
-    `<p>Does your child take part in any sports, games, or other activities outside school (such as cricket coaching, dance classes, swimming, or music classes)? / क्या आपका बच्चा स्कूल के अलावा किसी खेल या अन्य गतिविधि में भाग लेता है? जैसे क्रिकेट की कोचिंग, डांस क्लास, तैराकी या संगीत की कक्षाएँ?</p>` +
+    `<p>Do you take part in any sports, games, or other activities outside school (such as cricket coaching, dance classes, swimming, or music classes)? / क्या आप स्कूल के अलावा किसी खेल या अन्य गतिविधि में भाग लेता है? जैसे क्रिकेट की कोचिंग, डांस क्लास, तैराकी या संगीत की कक्षाएँ?</p>` +
     A([
       {name:"organized_sports_outside_school",value:"No",label:"No / नहीं",required:true},
       {name:"organized_sports_outside_school",value:"Yes, once a week",label:"Yes, once a week / हाँ, सप्ताह में एक बार",required:true},
@@ -2825,7 +2767,6 @@ dualPurpose()
 
 /* =========================================================
    SLEEP MEASURE 1
-   BEDTIME / SLEEP TIME
    ========================================================= */
 
 {
@@ -2836,20 +2777,19 @@ title:
 html:
 
 largeImage(
-IMG.sleepTime,
-"Sleep time"
+IMG.sleepHours,
+"Sleep hours"
 )
 
 +
 
-dualBed()
+dualSleep()
 
 },
 
 
 /* =========================================================
    SLEEP MEASURE 2
-   WAKE-UP TIME
    ========================================================= */
 
 {
@@ -2873,7 +2813,6 @@ dualWake()
 
 /* =========================================================
    SLEEP MEASURE 3
-   SLEEP DURATION
    ========================================================= */
 
 {
@@ -2884,13 +2823,13 @@ title:
 html:
 
 largeImage(
-IMG.sleepHours,
-"Sleep hours"
+IMG.sleepTime,
+"Sleep time"
 )
 
 +
 
-dualSleep()
+dualBed()
 
 },
 
@@ -2917,11 +2856,11 @@ IMG.daytimeNap,
 
 <p>
 
-Does your child take a nap or sleep during the daytime?
+Do you take a nap or sleep during the daytime?
 
 <br>
 
-क्या आपका बच्चा दिन के समय झपकी लेता या सोता है?
+क्या आप दिन के समय झपकी लेता या सोता है?
 
 </p>
 
@@ -2953,12 +2892,12 @@ required:true
 
 <label>
 
-If yes, approximately how many hours does your child
+If yes, approximately how many hours do you
 sleep during the day?
 
 <br>
 
-यदि हाँ, तो आपका बच्चा दिन में लगभग कितने घंटे सोता है?
+यदि हाँ, तो आप दिन में लगभग कितने घंटे सोता है?
 
 </label>
 
@@ -3009,6 +2948,7 @@ return `
 `;
 
 }
+
 
 /* =========================================================
    DUAL HOURS
@@ -3101,7 +3041,7 @@ return dualFrom(
 
 options,
 
-"How many hours does your child sleep? / आपका बच्चा कितने घंटे सोता है?",
+"How many hours do you sleep? / आप कितने घंटे सोता है?",
 
 "sleep_hours_school_day",
 
@@ -3209,7 +3149,7 @@ function dualWake() {
 
   return dualSame(
     a,
-    "What time does your child usually wake up in the morning? / आपका बच्चा आमतौर पर सुबह कितने बजे उठता है?",
+    "What time do you usually wake up in the morning? / आप आमतौर पर सुबह कितने बजे उठता है?",
     "wake_time_school_day",
     "wake_time_holiday"
   );
@@ -3231,7 +3171,7 @@ function dualBed() {
 
   return dualSame(
     a,
-    "When does your child usually go to sleep? / आपका बच्चा आमतौर पर रात को कितने बजे सोने जाता है?",
+    "When do you usually go to sleep? / आप आमतौर पर रात को कितने बजे सोने जाता है?",
     "bedtime_school_day",
     "bedtime_holiday"
   );
@@ -3362,7 +3302,7 @@ return `
 
 <p>
 
-What is the main purpose for which your child uses
+What is the main purpose for which you uses
 digital gadgets for recreation?
 
 <br>
@@ -3371,7 +3311,7 @@ digital gadgets for recreation?
 
 <br><br>
 
-आपका बच्चा मनोरंजन के लिए डिजिटल गैजेट्स का उपयोग
+आप मनोरंजन के लिए डिजिटल गैजेट्स का उपयोग
 मुख्य रूप से किस उद्देश्य से करता है?
 
 <br>
@@ -3509,7 +3449,7 @@ const introHTML=`
 
 <h1>
 
-Measures for Active Screen Time and Green Time /
+Student Questionnaire: Screen Time and Green Time /
 सक्रिय स्क्रीन टाइम और ग्रीन टाइम का मापन
 
 </h1>
@@ -3570,7 +3510,7 @@ Purpose / उद्देश्य
 
 <p>
 
-This form is designed to understand how much time your child spends using digital screens and participating in outdoor and other screen-free activities. It includes activities related to both entertainment and education.
+This form is designed to understand how much time you spends using digital screens and participating in outdoor and other screen-free activities. It includes activities related to both entertainment and education.
 
 The information collected will be used solely for
 academic research purposes.
@@ -3580,7 +3520,7 @@ academic research purposes.
 
 <p>
 
-यह प्रश्नावली यह जानने के लिए बनाई गई है कि आपका बच्चा डिजिटल स्क्रीन का उपयोग करने और बाहर या बिना स्क्रीन वाली अन्य गतिविधियों में कितना समय बिताता है। इसमें मनोरंजन और पढ़ाई से जुड़ी दोनों प्रकार की गतिविधियाँ शामिल हैं।
+यह प्रश्नावली यह जानने के लिए बनाई गई है कि आप डिजिटल स्क्रीन का उपयोग करने और बाहर या बिना स्क्रीन वाली अन्य गतिविधियों में कितना समय बिताता है। इसमें मनोरंजन और पढ़ाई से जुड़ी दोनों प्रकार की गतिविधियाँ शामिल हैं।
 
 इस प्रपत्र से प्राप्त जानकारी का उपयोग केवल शैक्षणिक शोध उद्देश्यों के लिए किया जाएगा।
 
@@ -3599,7 +3539,7 @@ Instructions / निर्देश
 
 <li>
 
-Please answer each question based on your child’s usual screen-use habits and the time spent in outdoor and other screen-free activities.
+Please answer each question based on your usual screen-use habits and the time spent in outdoor and other screen-free activities.
 
 <br>
 
@@ -3610,11 +3550,11 @@ Please answer each question based on your child’s usual screen-use habits and 
 
 <li>
 
-Please consider your child’s usual daily screen use and time spent in outdoor or other screen-free activities (green time), rather than an unusually high or low activity day.
+Please consider your usual daily screen use and time spent in outdoor or other screen-free activities (green time), rather than an unusually high or low activity day.
 
 <br>
 
-कृपया अपने बच्चे के डिजिटल स्क्रीन के सामान्य दैनिक उपयोग और बाहर या बिना स्क्रीन वाली गतिविधियों (ग्रीन टाइम) में बिताए जाने वाले समय को ध्यान में रखते हुए उत्तर दें। किसी असामान्य रूप से अधिक या कम गतिविधि वाले दिन को आधार न बनाएँ।
+कृपया अपने आपके डिजिटल स्क्रीन के सामान्य दैनिक उपयोग और बाहर या बिना स्क्रीन वाली गतिविधियों (ग्रीन टाइम) में बिताए जाने वाले समय को ध्यान में रखते हुए उत्तर दें। किसी असामान्य रूप से अधिक या कम गतिविधि वाले दिन को आधार न बनाएँ।
 
 </li>
 
@@ -3669,11 +3609,11 @@ Do not include time spent using digital devices for school activities during reg
 
 <li>
 
-Select the response that best represents your child’s usual screen-use pattern and the time spent in outdoor or other screen-free activities (green time).
+Select the response that best represents your usual screen-use pattern and the time spent in outdoor or other screen-free activities (green time).
 
 <br>
 
-वह विकल्प चुनें जो आपके बच्चे के डिजिटल स्क्रीन के सामान्य उपयोग और बाहर या बिना स्क्रीन वाली गतिविधियों (ग्रीन टाइम) में बिताए जाने वाले समय को सबसे अच्छी तरह दर्शाता है।
+वह विकल्प चुनें जो आपके के डिजिटल स्क्रीन के सामान्य उपयोग और बाहर या बिना स्क्रीन वाली गतिविधियों (ग्रीन टाइम) में बिताए जाने वाले समय को सबसे अच्छी तरह दर्शाता है।
 
 </li>
 
@@ -3681,12 +3621,12 @@ Select the response that best represents your child’s usual screen-use pattern
 <li>
 
 There are no right or wrong answers. Please answer
-honestly and carefully based on your child’s usual routine.
+honestly and carefully based on your usual routine.
 
 <br>
 
 इसमें कोई सही या गलत उत्तर नहीं है। कृपया अपने
-बच्चे की सामान्य दिनचर्या के आधार पर ईमानदारी
+आपकी सामान्य दिनचर्या के आधार पर ईमानदारी
 और सावधानीपूर्वक उत्तर दें।
 
 </li>
@@ -3698,7 +3638,7 @@ Please answer all questions.
 
 <br>
 
-कृपया सभी प्रश्नों का उत्तर दें।
+कृपया सभी प्रश्नों के उत्तर स्वयं दें। यदि किसी प्रश्न का उत्तर नहीं पता है, तो शोधकर्ता से सहायता लें।
 
 </li>
 
@@ -3855,30 +3795,39 @@ function setupScreenBreakLogic(){
 }
    
 /* =========================================================
-   SES FOLLOW-UP SHOW / HIDE LOGIC
+   SES PARTICIPATION QUESTIONS SHOW / HIDE LOGIC
+   If Yes: show date, daily frequency, weekly frequency and activity questions.
+   If No: skip all follow-up questions and clear their answers.
    ========================================================= */
 function setupSESLogic(){
-  const followUp = document.getElementById("sesFollowUp");
-  if(!followUp) return;
+  const enrolmentDetails = document.getElementById("sesParticipationQuestions");
+  if(!enrolmentDetails) return;
 
   const radios = document.querySelectorAll('input[name="ses_enrolled"]');
 
-  function updateSESFollowUp(){
+  function updateSESEnrolmentDetails(){
     const selected = document.querySelector('input[name="ses_enrolled"]:checked');
     const show = selected && selected.value === "Yes";
-    followUp.style.display = show ? "block" : "none";
+    enrolmentDetails.style.display = show ? "block" : "none";
 
-    if(!show){
-      const dateInput = followUp.querySelector('input[name="ses_enrollment_date"]');
-      if(dateInput) dateInput.value = "";
-      followUp.querySelectorAll('input[name="ses_daily_frequency"]').forEach(el => {
-        el.checked = false;
-      });
-    }
+    // Show all follow-up questions only when the respondent selects Yes.
+    // When No is selected, disable and clear every follow-up field so hidden
+    // questions are skipped and cannot block form submission.
+    const fields = enrolmentDetails.querySelectorAll("input, select, textarea");
+    fields.forEach(field => {
+      field.disabled = !show;
+      if(!show){
+        if(field.type === "checkbox" || field.type === "radio") field.checked = false;
+        else field.value = "";
+      }
+    });
+
+    const dateInput = enrolmentDetails.querySelector('input[name="ses_enrollment_date"]');
+    if(dateInput) dateInput.required = !!show;
   }
 
-  radios.forEach(radio => radio.addEventListener("change", updateSESFollowUp));
-  updateSESFollowUp();
+  radios.forEach(radio => radio.addEventListener("change", updateSESEnrolmentDetails));
+  updateSESEnrolmentDetails();
 }
 
 /* =========================================================
@@ -4071,14 +4020,28 @@ return false;
 }
 
 
-/* Validate the 10-digit Indian mobile number */
+/* Validate the parent/guardian 10-digit Indian mobile number. */
 const mobileInput = document.querySelector('#app input[name="mobile_number"]');
 if (mobileInput && !/^[6-9][0-9]{9}$/.test(mobileInput.value.trim())) {
-    err.textContent = "Please enter a valid 10-digit mobile number. / कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।";
-    err.style.display = "block";
-    mobileInput.focus();
-    return false;
+  err.textContent = "Please enter a valid 10-digit mobile number. / कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।";
+  err.style.display = "block";
+  mobileInput.focus();
+  return false;
 }
+
+/* At least one parent/guardian education block must be completed. */
+const educationFields = [
+  document.querySelector('#app [name="education_mother"]'),
+  document.querySelector('#app [name="education_father"]'),
+  document.querySelector('#app [name="education_guardian"]')
+];
+if(educationFields.some(el => el) && !educationFields.some(el => el && el.value.trim())){
+  err.textContent = "Please complete the education details for at least one person (mother, father, or guardian). / कृपया कम-से-कम एक व्यक्ति (माता, पिता या अभिभावक) की शिक्षा का विवरण भरें।";
+  err.style.display = "block";
+  educationFields.find(el => el)?.focus();
+  return false;
+}
+err.textContent = "Please answer the required question before continuing. / कृपया आगे बढ़ने से पहले आवश्यक प्रश्न का उत्तर दें。";
 
 /* Radio groups */
 
@@ -4103,14 +4066,7 @@ radios.map(x=>x.name)
 
 
 for(const name of radioNames){
-
-    // SES daily frequency is required only when the parent answers Yes.
-    if(name === "ses_daily_frequency"){
-        const sesAnswer = document.querySelector('input[name="ses_enrolled"]:checked');
-        if(sesAnswer && sesAnswer.value === "No") continue;
-    }
-
-    // If the participant selected "No" for screen breaks,
+// If the participant selected "No" for screen breaks,
     // do not require an answer for screen_sessions.
     if(name === "screen_sessions"){
 
