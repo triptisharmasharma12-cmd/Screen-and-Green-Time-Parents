@@ -1158,12 +1158,12 @@ image:IMG.rural
   title: "4. Highest Education / अधिकतम शिक्षा",
   html: `
     ${largeImage(IMG.education, "Highest education")}
-    <p>Please select the highest level of education you have completed. Only the education question matching your relationship with the child will be shown.</p>
-    <p>कृपया अपनी पूरी की गई उच्चतम शिक्षा का चयन करें। बच्चे के साथ आपके संबंध के अनुसार केवल एक शिक्षा संबंधी प्रश्न दिखाई देगा।</p>
+    <p>Please provide the highest education completed by the child's mother, father, and guardian, if known. You may leave any of these fields blank. Answering at least one of the three questions is sufficient to continue.</p>
+    <p>कृपया बच्चे की माता, पिता और अभिभावक द्वारा पूरी की गई उच्चतम शिक्षा की जानकारी दें, यदि आपको पता हो। आप किसी भी प्रश्न को खाली छोड़ सकते हैं। आगे बढ़ने के लिए इन तीनों में से कम-से-कम एक प्रश्न का उत्तर देना पर्याप्त है।</p>
 
     <div class="box" id="educationMotherBlock">
-      <h3>Your highest education completed / आपकी पूरी की गई उच्चतम शिक्षा</h3>
-      <label for="education_mother">Highest education completed by you / आपके द्वारा पूरी की गई अधिकतम शिक्षा</label>
+      <h3>Child's Mother / बच्चे की माता</h3>
+      <label for="education_mother">Mother's highest education completed / माता की पूरी की गई उच्चतम शिक्षा</label>
       <select id="education_mother" name="education_mother">
         <option value="">Select / चुनें</option>
         <option value="No formal education">No formal education / कोई औपचारिक शिक्षा नहीं</option>
@@ -1180,8 +1180,8 @@ image:IMG.rural
     </div>
 
     <div class="box" id="educationFatherBlock">
-      <h3>Your highest education completed / आपकी पूरी की गई उच्चतम शिक्षा</h3>
-      <label for="education_father">Highest education completed by you / आपके द्वारा पूरी की गई अधिकतम शिक्षा</label>
+      <h3>Child's Father / बच्चे के पिता</h3>
+      <label for="education_father">Father's highest education completed / पिता की पूरी की गई उच्चतम शिक्षा</label>
       <select id="education_father" name="education_father">
         <option value="">Select / चुनें</option>
         <option value="No formal education">No formal education / कोई औपचारिक शिक्षा नहीं</option>
@@ -1198,8 +1198,8 @@ image:IMG.rural
     </div>
 
     <div class="box" id="educationGuardianBlock">
-      <h3>Your highest education completed / आपकी पूरी की गई उच्चतम शिक्षा</h3>
-      <label for="education_guardian">Highest education completed by you / आपके द्वारा पूरी की गई अधिकतम शिक्षा</label>
+      <h3>Child's Guardian / बच्चे के अभिभावक</h3>
+      <label for="education_guardian">Guardian's highest education completed / अभिभावक की पूरी की गई उच्चतम शिक्षा</label>
       <select id="education_guardian" name="education_guardian">
         <option value="">Select / चुनें</option>
         <option value="No formal education">No formal education / कोई औपचारिक शिक्षा नहीं</option>
@@ -3775,21 +3775,18 @@ function setupSESLogic(){
   updateSESEnrolmentDetails();
 }
 
-/* Show only the education field matching the respondent's relationship. */
+/* Show all three education fields; at least one answer is sufficient. */
 function setupEducationRelationshipLogic(){
-  const relationship = (data.relationship || "").trim().toLowerCase();
-  const blocks = {
-    mother: { block: document.getElementById("educationMotherBlock"), field: document.querySelector('#app [name="education_mother"]') },
-    father: { block: document.getElementById("educationFatherBlock"), field: document.querySelector('#app [name="education_father"]') },
-    guardian: { block: document.getElementById("educationGuardianBlock"), field: document.querySelector('#app [name="education_guardian"]') }
-  };
-  Object.entries(blocks).forEach(([key, item]) => {
+  const blocks = [
+    { block: document.getElementById("educationMotherBlock"), field: document.querySelector('#app [name="education_mother"]') },
+    { block: document.getElementById("educationFatherBlock"), field: document.querySelector('#app [name="education_father"]') },
+    { block: document.getElementById("educationGuardianBlock"), field: document.querySelector('#app [name="education_guardian"]') }
+  ];
+  blocks.forEach(item => {
     if(!item.block || !item.field) return;
-    const show = relationship === key;
-    item.block.style.display = show ? "block" : "none";
-    item.field.disabled = !show;
-    item.field.required = show;
-    if(!show) item.field.value = "";
+    item.block.style.display = "block";
+    item.field.disabled = false;
+    item.field.required = false;
   });
 }
 
@@ -4009,12 +4006,16 @@ if (mobileInput && mobileInput.value.trim() !== "" && !/^[6-9][0-9]{9}$/.test(mo
   return false;
 }
 
-/* The respondent must complete the one education field matching their relationship. */
-const activeEducationField = document.querySelector('#app select[name="education_mother"]:not(:disabled), #app select[name="education_father"]:not(:disabled), #app select[name="education_guardian"]:not(:disabled)');
-if(activeEducationField && !activeEducationField.value.trim()){
-  err.textContent = "Please select your highest completed education. / कृपया अपनी पूरी की गई उच्चतम शिक्षा चुनें।";
+/* At least one of the three education questions must be answered. */
+const educationFields = [
+  document.querySelector('#app select[name="education_mother"]'),
+  document.querySelector('#app select[name="education_father"]'),
+  document.querySelector('#app select[name="education_guardian"]')
+].filter(Boolean);
+if(educationFields.length && !educationFields.some(field => field.value.trim() !== "")){
+  err.textContent = "Please answer at least one education question (Mother, Father, or Guardian). / कृपया शिक्षा से जुड़े कम-से-कम एक प्रश्न (माता, पिता या अभिभावक) का उत्तर दें।";
   err.style.display = "block";
-  activeEducationField.focus();
+  educationFields[0].focus();
   return false;
 }
 err.textContent = "Please answer the required question before continuing. / कृपया आगे बढ़ने से पहले आवश्यक प्रश्न का उत्तर दें。";
