@@ -1005,6 +1005,30 @@ name="name"
 type="text"
 required>
 
+<label>
+What is your relationship with the child? / बच्चे के साथ आपका क्या संबंध है?
+</label>
+
+${A([
+  {
+    name:"relationship",
+    value:"Mother",
+    label:"Mother / माता",
+    required:true
+  },
+  {
+    name:"relationship",
+    value:"Father",
+    label:"Father / पिता",
+    required:true
+  },
+  {
+    name:"relationship",
+    value:"Guardian",
+    label:"Guardian / अभिभावक",
+    required:true
+  }
+])}
 
 <label>
 What is your child's age (in years)? / आपके बच्चे की आयु कितनी है (वर्षों में)?
@@ -1134,12 +1158,12 @@ image:IMG.rural
   title: "4. Highest Education / अधिकतम शिक्षा",
   html: `
     ${largeImage(IMG.education, "Highest education")}
-    <p>Please select the highest level of education completed by each person. You may fill in one, two, or all three blocks. At least one block must be completed.</p>
-    <p>कृपया प्रत्येक व्यक्ति द्वारा पूरी की गई अधिकतम शिक्षा चुनें। आप एक, दो या तीनों खंड भर सकते हैं। कम-से-कम एक खंड भरना अनिवार्य है।</p>
+    <p>Please select the highest level of education you have completed. Only the education question matching your relationship with the child will be shown.</p>
+    <p>कृपया अपनी पूरी की गई उच्चतम शिक्षा का चयन करें। बच्चे के साथ आपके संबंध के अनुसार केवल एक शिक्षा संबंधी प्रश्न दिखाई देगा।</p>
 
-    <div class="box">
-      <h3>Mother / माता</h3>
-      <label for="education_mother">Highest education completed / अधिकतम पूरी की गई शिक्षा</label>
+    <div class="box" id="educationMotherBlock">
+      <h3>Your highest education completed / आपकी पूरी की गई उच्चतम शिक्षा</h3>
+      <label for="education_mother">Highest education completed by you / आपके द्वारा पूरी की गई अधिकतम शिक्षा</label>
       <select id="education_mother" name="education_mother">
         <option value="">Select / चुनें</option>
         <option value="No formal education">No formal education / कोई औपचारिक शिक्षा नहीं</option>
@@ -1155,9 +1179,9 @@ image:IMG.rural
       </select>
     </div>
 
-    <div class="box">
-      <h3>Father / पिता</h3>
-      <label for="education_father">Highest education completed / अधिकतम पूरी की गई शिक्षा</label>
+    <div class="box" id="educationFatherBlock">
+      <h3>Your highest education completed / आपकी पूरी की गई उच्चतम शिक्षा</h3>
+      <label for="education_father">Highest education completed by you / आपके द्वारा पूरी की गई अधिकतम शिक्षा</label>
       <select id="education_father" name="education_father">
         <option value="">Select / चुनें</option>
         <option value="No formal education">No formal education / कोई औपचारिक शिक्षा नहीं</option>
@@ -1173,9 +1197,9 @@ image:IMG.rural
       </select>
     </div>
 
-    <div class="box">
-      <h3>Guardian (if applicable) / अभिभावक (यदि लागू हो)</h3>
-      <label for="education_guardian">Highest education completed / अधिकतम पूरी की गई शिक्षा</label>
+    <div class="box" id="educationGuardianBlock">
+      <h3>Your highest education completed / आपकी पूरी की गई उच्चतम शिक्षा</h3>
+      <label for="education_guardian">Highest education completed by you / आपके द्वारा पूरी की गई अधिकतम शिक्षा</label>
       <select id="education_guardian" name="education_guardian">
         <option value="">Select / चुनें</option>
         <option value="No formal education">No formal education / कोई औपचारिक शिक्षा नहीं</option>
@@ -3751,6 +3775,24 @@ function setupSESLogic(){
   updateSESEnrolmentDetails();
 }
 
+/* Show only the education field matching the respondent's relationship. */
+function setupEducationRelationshipLogic(){
+  const relationship = (data.relationship || "").trim().toLowerCase();
+  const blocks = {
+    mother: { block: document.getElementById("educationMotherBlock"), field: document.querySelector('#app [name="education_mother"]') },
+    father: { block: document.getElementById("educationFatherBlock"), field: document.querySelector('#app [name="education_father"]') },
+    guardian: { block: document.getElementById("educationGuardianBlock"), field: document.querySelector('#app [name="education_guardian"]') }
+  };
+  Object.entries(blocks).forEach(([key, item]) => {
+    if(!item.block || !item.field) return;
+    const show = relationship === key;
+    item.block.style.display = show ? "block" : "none";
+    item.field.disabled = !show;
+    item.field.required = show;
+    if(!show) item.field.value = "";
+  });
+}
+
 /* =========================================================
    RENDER
    ========================================================= */
@@ -3881,6 +3923,7 @@ el.value=data[k];
 });
 setupScreenBreakLogic();
 setupSESLogic();
+setupEducationRelationshipLogic();
 
 document.getElementById("back")
 .style.visibility=
@@ -3966,16 +4009,12 @@ if (mobileInput && mobileInput.value.trim() !== "" && !/^[6-9][0-9]{9}$/.test(mo
   return false;
 }
 
-/* At least one parent/guardian education block must be completed. */
-const educationFields = [
-  document.querySelector('#app [name="education_mother"]'),
-  document.querySelector('#app [name="education_father"]'),
-  document.querySelector('#app [name="education_guardian"]')
-];
-if(educationFields.some(el => el) && !educationFields.some(el => el && el.value.trim())){
-  err.textContent = "Please complete the education details for at least one person (mother, father, or guardian). / कृपया कम-से-कम एक व्यक्ति (माता, पिता या अभिभावक) की शिक्षा का विवरण भरें।";
+/* The respondent must complete the one education field matching their relationship. */
+const activeEducationField = document.querySelector('#app select[name="education_mother"]:not(:disabled), #app select[name="education_father"]:not(:disabled), #app select[name="education_guardian"]:not(:disabled)');
+if(activeEducationField && !activeEducationField.value.trim()){
+  err.textContent = "Please select your highest completed education. / कृपया अपनी पूरी की गई उच्चतम शिक्षा चुनें।";
   err.style.display = "block";
-  educationFields.find(el => el)?.focus();
+  activeEducationField.focus();
   return false;
 }
 err.textContent = "Please answer the required question before continuing. / कृपया आगे बढ़ने से पहले आवश्यक प्रश्न का उत्तर दें。";
